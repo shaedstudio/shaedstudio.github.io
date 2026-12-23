@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<!-- FAEED Ramadan journal QR codes. Each one opens /v/?DAY, so keep this file here.
+Paste each Short's YouTube link after its day, e.g. Day 7: https://www.youtube.com/shorts/...
+Day 1 opens at 10:05 UK time on "First day", day 2 the next day, and so on. -->
+<script type="text/plain" id="links">
+First day: 2027-02-08
+Day 1:
+Day 2:
+Day 3:
+Day 4:
+Day 5:
+Day 6:
+Day 7:
+Day 8:
+Day 9:
+Day 10:
+Day 11:
+Day 12:
+Day 13:
+Day 14:
+Day 15:
+Day 16:
+Day 17:
+Day 18:
+Day 19:
+Day 20:
+Day 21:
+Day 22:
+Day 23:
+Day 24:
+Day 25:
+Day 26:
+Day 27:
+Day 28:
+Day 29:
+Day 30:
+</script>
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<title>FAEED Ramadan journal</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141b3c;color:#fff;font:18px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:20rem;padding:24px}
+svg{width:min(50vw,34vh,210px)}
+h1{color:#ecd9a6;font-size:40px;line-height:1.1;margin:20px 0 10px}
+#go{display:inline-block;margin:14px 0 30px;background:#ecd9a6;color:#141b3c;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:99px}
+small a{color:#c3c8dd}
+</style>
+<main>
+<svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="20" fill="#26305a"/><path id="moon" fill="#ecd9a6"/></svg>
+<h1 id="h">Ramadan journal</h1>
+<p id="msg">A short video for each day of the journal.</p>
+<a id="go" href="https://www.youtube.com/@FAEED123">See FAEED on YouTube</a><br>
+<small><a href="/">Shaed Studio</a></small>
+</main>
+<script>
+const $ = id => document.getElementById(id), day = parseInt(location.search.slice(1), 10);
+if (day > 0 && day < 31) {
+  const k = Math.cos(2 * Math.PI * Math.min(day + .5, 29.5) / 29.53), w = day < 15 ? 1 : 0;
+  $('moon').setAttribute('d', `M0-20A20 20 0 0 ${w} 0 20A${Math.abs(k) * 20} 20 0 0 ${(k > 0) ^ w} 0-20Z`);
+  $('h').textContent = 'Day ' + day;
+  $('msg').textContent = "This day's video isn't out yet. When it is, this code will open it.";
+  const t = $('links').textContent, f = t.match(/First day: *(\d+)-(\d+)-(\d+)/i);
+  const line = (t.match(new RegExp('^ *day *' + day + ' *:.*', 'im')) || [''])[0];
+  const v = line.match(/https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:shorts\/|watch\?(?:\S*?&)?v=)|youtu\.be\/)([\w-]{11})(?![\w-])/i);
+  if (v && f && Date.now() >= Date.UTC(f[1], f[2] - 1, +f[3] + day - 1, 10, 5)) {
+    $('go').href = 'https://www.youtube.com/shorts/' + v[1];
+    $('go').textContent = $('msg').textContent = 'Watch day ' + day;
+    location.replace($('go').href);
+  }
+}
+</script>
+</html>
